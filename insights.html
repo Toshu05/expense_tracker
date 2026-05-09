@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | Insights</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = localStorage.getItem('finTrackUser') || sessionStorage.getItem('finTrackUser');
+        if (!user && !window.location.pathname.includes('login.html')) {
+            window.location.href = 'login.html';
+        }
+    });
+</script>
+<script>
+    // Authentication check - redirect to login if not authenticated
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = localStorage.getItem('finTrackUser') || sessionStorage.getItem('finTrackUser');
+        if (!user && !window.location.pathname.includes('login.html')) {
+            window.location.href = 'login.html';
+        }
+    });
+</script>
+    <div class="app-container">
+        <!-- Header -->
+<header class="app-header">
+    <div class="header-content">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h1>FinTrack</h1>
+            </a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                <li><a href="budget.html"><i class="fas fa-wallet"></i> Budget</a></li>
+                <li><a href="goals.html"><i class="fas fa-bullseye"></i> Goals</a></li>
+                <li><a href="insights.html"><i class="fas fa-lightbulb"></i> Insights</a></li>
+            </ul>
+        </nav>
+        <div class="header-controls">
+            <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+<button class="user-profile" id="user-profile" aria-label="User profile">
+    <i class="fas fa-user-circle"></i>
+</button>
+        </div>
+    </div>
+</header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Financial Insights</h2>
+                    <div class="insights-period">
+                        <select id="insights-period">
+                            <option value="month">This Month</option>
+                            <option value="quarter">Last 3 Months</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Key Insights Cards -->
+                <div class="insights-cards">
+                    <div class="insight-card card">
+                        <div class="insight-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h3>Spending Pattern</h3>
+                            <p id="spending-pattern">Analyzing your expenses...</p>
+                            <div class="insight-tags" id="spending-tags">
+                                <!-- Tags will be added here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insight-card card">
+                        <div class="insight-icon">
+                            <i class="fas fa-trend-up"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h3>Monthly Trends</h3>
+                            <p id="monthly-trend">Comparing with last month...</p>
+                            <div class="trend-indicator" id="trend-indicator">
+                                <!-- Trend indicator will be added here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insight-card card">
+                        <div class="insight-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h3>Savings Rate</h3>
+                            <p id="savings-rate">Calculating savings rate...</p>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="savings-progress-bar"></div>
+                                <span class="progress-text" id="savings-percentage">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insight-card card">
+                        <div class="insight-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h3>Warnings</h3>
+                            <p id="insight-warnings">Checking for issues...</p>
+                            <div class="warning-list" id="warning-list">
+                                <!-- Warnings will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="detailed-analysis">
+                    <div class="analysis-section card">
+                        <div class="section-header">
+                            <h3>Category Breakdown</h3>
+                        </div>
+                        <div class="analysis-content">
+                            <div class="chart-container">
+                                <canvas id="category-breakdown-chart"></canvas>
+                            </div>
+                            <div class="category-stats" id="category-stats">
+                                <!-- Category stats will be added here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-section card">
+                        <div class="section-header">
+                            <h3>Income vs Expenses Trend</h3>
+                        </div>
+                        <div class="analysis-content">
+                            <canvas id="income-expense-trend"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-section card">
+                    <div class="section-header">
+                        <h3><i class="fas fa-lightbulb"></i> Smart Recommendations</h3>
+                    </div>
+                    <div class="recommendations-list" id="recommendations-list">
+                        <!-- Recommendations will be added here -->
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="export-section card">
+                    <div class="section-header">
+                        <h3><i class="fas fa-download"></i> Export Data</h3>
+                    </div>
+                    <div class="export-options">
+                        <p>Download your financial data for offline analysis</p>
+                        <div class="export-buttons">
+                            <button id="export-transactions-csv" class="btn btn-secondary">
+                                <i class="fas fa-file-csv"></i> Export Transactions (CSV)
+                            </button>
+                            <button id="export-budgets-csv" class="btn btn-secondary">
+                                <i class="fas fa-file-csv"></i> Export Budgets (CSV)
+                            </button>
+                            <button id="export-goals-csv" class="btn btn-secondary">
+                                <i class="fas fa-file-csv"></i> Export Goals (CSV)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/insights.js"></script>
+</body>
+</html>

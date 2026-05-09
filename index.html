@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = localStorage.getItem('finTrackUser') || sessionStorage.getItem('finTrackUser');
+        if (!user && !window.location.pathname.includes('login.html')) {
+            window.location.href = 'login.html';
+        }
+    });
+</script>
+<script>
+    // Authentication check - redirect to login if not authenticated
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = localStorage.getItem('finTrackUser') || sessionStorage.getItem('finTrackUser');
+        if (!user && !window.location.pathname.includes('login.html')) {
+            window.location.href = 'login.html';
+        }
+    });
+</script>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+    <div class="header-content">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <a href="index.html" style="text-decoration: none;"><h1>FinTrack</h1></a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                <li><a href="budget.html"><i class="fas fa-wallet"></i> Budget</a></li>
+                <li><a href="goals.html"><i class="fas fa-bullseye"></i> Goals</a></li>
+                <li><a href="insights.html"><i class="fas fa-lightbulb"></i> Insights</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-controls">
+            <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+<button class="user-profile" id="user-profile" aria-label="User profile">
+    <i class="fas fa-user-circle"></i>
+</button>
+        </div>
+    </div>
+</header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <h2>Dashboard</h2>
+                    <div class="dashboard-actions">
+                        <button id="add-income-btn" class="btn btn-success">
+                            <i class="fas fa-plus-circle"></i> Add Income
+                        </button>
+                        <button id="add-expense-btn" class="btn btn-danger">
+                            <i class="fas fa-minus-circle"></i> Add Expense
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Financial Summary Cards ---- 1.Total balnce , Monthly income  3.MOnthly Expenses , 4. Saving-->
+                <div class="summary-cards">
+                    <div class="card total-balance">
+                        <div class="card-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Balance</h3>
+                            <p class="amount" id="total-balance">₹25,430</p>
+                            <span class="card-trend positive">+2.5% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="card monthly-income">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Monthly Income</h3>
+                            <p class="amount" id="monthly-income">₹45,000</p>
+                            <span class="card-trend positive">+₹3,000 from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="card monthly-expenses">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Monthly Expenses</h3>
+                            <p class="amount" id="monthly-expenses">₹19,570</p>
+                            <span class="card-trend negative">+₹1,200 from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="card savings">
+                        <div class="card-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Savings</h3>
+                            <p class="amount" id="savings">₹2,300</p>
+                            <span class="savings-message">You saved ₹2,300 this month!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -- chart baad mai daalege  -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Expense by Category</h3>
+                            <select id="chart-period">
+                                <option value="month">This Month</option>
+                                <option value="week">This Week</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                        <canvas id="expense-chart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Income vs Expenses</h3>
+                        </div>
+                        <canvas id="comparison-chart"></canvas><!--are canvas use your grapically assign the react. area to use for graphical element for later usse-->
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <div class="section-header">
+                        <h3>Recent Transactions</h3>
+                        <a href="transactions.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="transactions-list" id="recent-transactions">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | My Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            border: 4px solid var(--bg-primary);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .profile-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .avatar-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .avatar-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .avatar-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .avatar-option.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header (same as other pages) -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <a href="index.html" style="text-decoration: none;"><h1>FinTrack</h1></a>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                        <li><a href="budget.html"><i class="fas fa-wallet"></i> Budget</a></li>
+                        <li><a href="goals.html"><i class="fas fa-bullseye"></i> Goals</a></li>
+                        <li><a href="insights.html"><i class="fas fa-lightbulb"></i> Insights</a></li>
+                    </ul>
+                </nav>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile" id="user-profile">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar">👤</div>
+                    <h2 id="profile-name">User Name</h2>
+                    <p id="profile-email">user@example.com</p>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-card card">
+                        <div class="stat-value" id="total-transactions">0</div>
+                        <div class="stat-label">Total Transactions</div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-value" id="total-saved">₹0</div>
+                        <div class="stat-label">Total Saved</div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-value" id="goals-completed">0</div>
+                        <div class="stat-label">Goals Completed</div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-value" id="member-since">0</div>
+                        <div class="stat-label">Days Active</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <h3>Edit Profile</h3>
+                    </div>
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Choose Avatar</label>
+                            <div class="avatar-options">
+                                <div class="avatar-option" data-avatar="👤">👤</div>
+                                <div class="avatar-option" data-avatar="👨‍💼">👨‍💼</div>
+                                <div class="avatar-option" data-avatar="👩‍💼">👩‍💼</div>
+                                <div class="avatar-option" data-avatar="😊">😊</div>
+                                <div class="avatar-option" data-avatar="😎">😎</div>
+                                <div class="avatar-option" data-avatar="🤓">🤓</div>
+                                <div class="avatar-option" data-avatar="💼">💼</div>
+                                <div class="avatar-option" data-avatar="💰">💰</div>
+                            </div>
+                            <input type="hidden" id="avatar" value="👤">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="current-password">Current Password (to make changes)</label>
+                            <input type="password" id="current-password" placeholder="Enter password to save changes">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Load profile data
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('finTrackUser') || sessionStorage.getItem('finTrackUser') || '{}');
+            
+            if (user) {
+                // Update profile info
+                document.getElementById('profile-name').textContent = user.name || 'User Name';
+                document.getElementById('profile-email').textContent = user.email || 'user@example.com';
+                document.getElementById('profile-avatar').textContent = user.avatar || '👤';
+                
+                // Set form values
+                document.getElementById('name').value = user.name || '';
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('avatar').value = user.avatar || '👤';
+                
+                // Set selected avatar
+                const selectedAvatar = user.avatar || '👤';
+                document.querySelectorAll('.avatar-option').forEach(option => {
+                    if (option.dataset.avatar === selectedAvatar) {
+                        option.classList.add('selected');
+                    }
+                });
+                
+                // Calculate stats
+                const transactions = JSON.parse(localStorage.getItem('finTrackTransactions') || '[]');
+                const goals = JSON.parse(localStorage.getItem('finTrackGoals') || '[]');
+                
+                document.getElementById('total-transactions').textContent = transactions.length;
+                document.getElementById('goals-completed').textContent = goals.filter(g => g.completed).length;
+                
+                // Calculate total saved
+                const monthlyTransactions = getMonthlyTransactions(transactions);
+                const income = monthlyTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+                const expenses = monthlyTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+                document.getElementById('total-saved').textContent = formatCurrency(income - expenses);
+                
+                // Calculate days active
+                if (user.createdAt) {
+                    const created = new Date(user.createdAt);
+                    const today = new Date();
+                    const diffTime = Math.abs(today - created);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    document.getElementById('member-since').textContent = diffDays;
+                }
+            }
+            
+            // Avatar selection
+            document.querySelectorAll('.avatar-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                    document.getElementById('avatar').value = option.dataset.avatar;
+                    document.getElementById('profile-avatar').textContent = option.dataset.avatar;
+                });
+            });
+            
+            // Profile form submission
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const avatar = document.getElementById('avatar').value;
+                const password = document.getElementById('current-password').value;
+                
+                // For demo purposes, accept any password
+                if (password || true) { // Remove "|| true" in production
+                    const updatedUser = Auth.updateProfile(name, avatar);
+                    if (updatedUser) {
+                        showNotification('Profile updated successfully!', 'success');
+                        // Update UI
+                        document.getElementById('profile-name').textContent = name;
+                        document.getElementById('profile-avatar').textContent = avatar;
+                        // Update email if it's not a guest account
+                        if (!updatedUser.isGuest) {
+                            // In real app, you'd update email on server
+                        }
+                    }
+                } else {
+                    showNotification('Please enter your password to save changes', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
